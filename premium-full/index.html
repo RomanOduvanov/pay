@@ -352,7 +352,7 @@ body.m .mgr{display:block}
   setTimeout(function(){var w=Q.get('pay');if(SEL&&(w==='now'||w==='inst'))ordOpen({preventDefault:function(){}},w)},0);
   if(SOLO&&T[SOLO.t]){document.body.classList.add('solo',SOLO.w);show(SOLO.t);var tt=T[SOLO.t],pp=tt[MODE];
     el('soloInfo').innerHTML=priceHtml(pp)+'<ul class="inc">'+tt.inc.map(function(x){return '<li'+(x[1]?' class="'+x[1]+'"':'')+'>'+esc(x[0])+'</li>'}).join('')+'</ul>';
-    var hp=document.querySelector('.hero p');if(hp)hp.innerHTML='<span class="nw">Тариф «'+esc(tt.nm)+'»,</span> <span class="nw">'+(SOLO.w==='now'?'оплата сразу со скидкой '+pct(pp)+'%':'оплата частями')+'</span><br>Закрытая группа · <span class="nw">старт 25 ноября</span>';
+    var hp=document.querySelector('.hero p');if(hp)hp.innerHTML='<span class="nw">Тариф «'+esc(tt.nm)+'»,</span> <span class="nw">'+(SOLO.w==='now'?'оплата сразу со скидкой '+pct(pp)+'%':'оплата частями')+'</span><br>'+PR.badge;
     document.title=tt.nm+' · '+(SOLO.w==='now'?'оплата сразу':'оплата частями')+' · OduvanovSchool';
     setTimeout(function(){ordOpen({preventDefault:function(){}},SOLO.w)},0)}
 
