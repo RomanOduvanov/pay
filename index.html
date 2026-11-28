@@ -142,6 +142,7 @@ body.m .mgr{display:block}
 .cpl-out:empty{display:none}.cpl-out{padding:14px 16px;border-radius:14px;background:var(--s2);border:1px solid var(--hair2);font-size:14px}.cpl-out .err{color:#ffb4a8}.cpl-out .lk{display:flex;gap:8px;align-items:center;margin-top:8px}.cpl-out .lk input{flex:1;min-width:0}
 #cplLh,#dmlLh{margin:22px 0 8px;font-weight:500;font-size:15px;color:var(--ink2)}
 .dml-r{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--hair)}.dml-n{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500}.dml-n small{font-weight:400;font-size:12.5px;color:var(--ink3)}.dml-fix{font-size:13px;color:var(--lil);border:1px solid var(--lilLine);background:var(--lilBg);border-radius:999px;padding:5px 12px}#dmlF .cpl-g>.dml-r+.dml-r{margin-top:0}.hid{display:none!important}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:4px;background:var(--s1);border:1px solid var(--hair);border-radius:14px;width:fit-content;max-width:100%}.ptab{padding:9px 14px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:500;font-size:14px}.ptab.on{background:linear-gradient(180deg,var(--pinkA),var(--pinkB));color:var(--pinkT)}
 </style>
 </head>
 <body>
@@ -285,6 +286,14 @@ body.m .mgr{display:block}
       early:{now:[8873741,109900],inst:[8873742,149000]},regular:{now:[8873743,129900],inst:[8873744,159000]},
       inc:[['Всё из'+NB+'Премиума'],['Большой модуль «Заработок на'+NB+'Amazon»','plus'],['Возможность попасть в'+NB+'моё Агентство и'+NB+'получать заказы','plus'],['Поддержка старшего куратора школы 24/7','plus']]}
   };
+  /* 28.11 (Роман): несколько продуктов — закрытая группа 25.11 и январский поток 11.01 (?s=jan). Тарифы и цены те же, офферы — свои */
+  var PRODS={zg:{key:'zg',q:'',nm:'Закрытая группа 25.11',badge:'Закрытая группа · старт 25'+NB+'ноября',hero:'<span class="nw">в закрытой группе,</span> <span class="nw">старт 25 ноября</span>',T:T},
+    jan:{key:'jan',q:'jan',nm:'Январский поток · 11.01',badge:'Январский поток · старт 11'+NB+'января',hero:'<span class="nw">в январском потоке,</span> <span class="nw">старт 11 января 2027</span>',
+      ids:{base:{early:[8971694,8971695],regular:[8971694,8971695]},premium:{early:[8971696,8971697],regular:[8971698,8971699]},amazon:{early:[8971700,8971701],regular:[8971702,8971703]}}}};
+  (function(){var J={};Object.keys(T).forEach(function(k){var t=T[k],o={};for(var x in t)o[x]=t[x];var I=PRODS.jan.ids[k];['early','regular'].forEach(function(m){o[m]={now:[I[m][0],t[m].now[1]],inst:[I[m][1],t[m].inst[1]]}});J[k]=o});PRODS.jan.T=J})();
+  var Q0=new URLSearchParams(location.search),PR=PRODS[Q0.get('s')==='jan'?'jan':'zg'];T=PR.T;
+  function sq(extra){var a=[];if(PR.q)a.push('s='+PR.q);if(extra)a.push(extra);return a.length?'?'+a.join('&'):''}
+  (function(){var b=document.querySelector('.badge');if(b)b.innerHTML='<i></i>'+PR.badge;var hp=document.querySelector('.hero p');if(hp)hp.innerHTML=hp.innerHTML.replace(/<span class="nw">в закрытой группе,<\/span>\s*<span class="nw">старт 25 ноября<\/span>/,PR.hero);document.title='Тарифы · '+PR.nm})();
   var ORDER=['base','premium','amazon'];
   var Q=new URLSearchParams(location.search), REG=Q.get('p')==='regular', MODE=REG?'regular':'early', SEL=null;
   /* 03.11: отдельная страница на тариф и способ оплаты — /premium-full, /premium-parts, …-regular (обычная цена); /manager — кабинет ссылок для менеджеров */
@@ -348,15 +357,17 @@ body.m .mgr{display:block}
     setTimeout(function(){ordOpen({preventDefault:function(){}},SOLO.w)},0)}
 
   /* /manager (или ?m=1) — ссылки для менеджеров: отдельная страница на каждый тариф и способ оплаты */
-  if(MGR){document.body.classList.add('m');if(/^\/manager/.test(location.pathname)){document.body.classList.add('mgrp');var hp0=document.querySelector('.hero p');if(hp0)hp0.innerHTML='Кабинет менеджера: ссылки на&nbsp;оплату<br>Закрытая группа · <span class="nw">старт 25 ноября</span>';document.title='Ссылки для менеджеров · OduvanovSchool'}
+  if(MGR){document.body.classList.add('m');if(/^\/manager/.test(location.pathname)){document.body.classList.add('mgrp');var hp0=document.querySelector('.hero p');if(hp0)hp0.innerHTML='Кабинет менеджера: ссылки на&nbsp;оплату<br>'+PR.badge;document.title='Ссылки для менеджеров · OduvanovSchool'}
     var base=location.origin;
     function row(title,sub,price,url){return '<div class="row"><div class="t"><b>'+esc(title)+'</b><span>'+esc(sub||url)+'</span></div>'+(price?'<div class="p">'+price+'</div>':'<div></div>')+'<div class="a"><a class="mini" href="'+esc(url)+'" target="_blank" rel="noopener">Открыть</a><button class="mini" type="button" data-copy="'+esc(url)+'">Копировать</button></div></div>'}
     var of=[];['early','regular'].forEach(function(m){of.push('<h4 style="margin:18px 0 8px">'+(m==='early'?'Сейчас — ранняя цена':'Потом — обычная цена')+' <span class="stg">· одна ссылка = один тариф и один способ оплаты</span></h4>');
       ORDER.forEach(function(k){var t=T[k],p=t[m];if(k==='base'&&m==='regular')return;
-        of.push(row(t.nm+' · сразу, скидка '+pct(p)+'%',base+slug(k,'now',m),rub(p.now[1]),base+slug(k,'now',m)));
-        of.push(row(t.nm+' · частями',base+slug(k,'inst',m),rub(p.inst[1]),base+slug(k,'inst',m)))})});
+        of.push(row(t.nm+' · сразу, скидка '+pct(p)+'%',base+slug(k,'now',m)+sq(),rub(p.now[1]),base+slug(k,'now',m)+sq()));
+        of.push(row(t.nm+' · частями',base+slug(k,'inst',m)+sq(),rub(p.inst[1]),base+slug(k,'inst',m)+sq()))})});
     el('mOffers').innerHTML=of.join('');
-    el('mPages').innerHTML=row('Все тарифы, ранние цены','клиент сам выбирает тариф и способ','',base+'/')+row('Все тарифы, обычные цены','','',base+'/?p=regular');
+    el('mPages').innerHTML=row('Все тарифы, ранние цены','клиент сам выбирает тариф и способ','',base+'/'+sq())+row('Все тарифы, обычные цены','','',base+'/'+sq('p=regular'));
+    /* 28.11: вкладки продуктов — менеджер выбирает, какой поток продаёт */
+    var tb=document.createElement('div');tb.className='ptabs';tb.setAttribute('role','tablist');tb.innerHTML=Object.keys(PRODS).map(function(k){var P=PRODS[k];return '<a role="tab" aria-selected="'+(P===PR)+'" class="ptab'+(P===PR?' on':'')+'" href="'+location.pathname+(P.q?'?s='+P.q:'')+'">'+esc(P.nm)+'</a>'}).join('');el('mgr').insertBefore(tb,el('mgr').firstChild);
     el('mgr').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var u=b.getAttribute('data-copy');
       function done(){b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent='Копировать';b.classList.remove('ok')},1600)}
       function fb(){try{var ta=document.createElement('textarea');ta.value=u;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(x){}}
